@@ -19,7 +19,7 @@
 
         // ------function declaration vs function declaration assignment(function used as a variable) vs function expression------
         
-        
+         
 
         
         // 1. FUNCTION DECLARATION (Hoisted)
@@ -55,11 +55,11 @@
         function originalFunc() {
             return "I am the original function";
         }
-        const aliasFunc = originalFunc;                                                     // Creates second reference
+        const aliasFunc = originalFunc();                                                     // Creates second reference
         
         console.log("   Declaration + Assignment:");
         console.log("   Original:", originalFunc());
-        console.log("   Alias:", aliasFunc());
+        console.log("   Alias:", aliasFunc);
         console.log("   Are they same function?", originalFunc === aliasFunc);              // true
         
         

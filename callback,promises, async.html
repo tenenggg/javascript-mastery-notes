@@ -137,7 +137,7 @@
 </script>
 
 
-<!--
+<!--    
     STEP BY STEP:
     1. cookFood starts
     2. JavaScript continues running other code, not yet executing callback 
@@ -216,7 +216,7 @@
             return new Promise((resolve) => {
                 setTimeout(() => {
                     resolve("Food is ready 🍳");
-                }, 2000);
+                }, 2000);       
             });
         }
 
@@ -237,7 +237,7 @@
                 }, 2000);
             });
         }
-
+        
         async function eat() {
             const result = await cookFood(); // WAIT here until food is ready
             console.log(result);
@@ -481,7 +481,7 @@ function orderPizza() {
 }
 
 // CALL IT
-console.log("Ordering pizza...");
+console.log("Ordering pizza..."); 
 
 orderPizza()
     .then(function(result) {
@@ -556,6 +556,244 @@ console.log("Waiting for pizza...");
 
 </script>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+
+
+   
+// ============================================================
+// 1. CALLBACK : a function that is passed as an argument to another function
+//               this is the oldest and most raw way to handle "do this later"
+//               problem: when you have many steps, it gets deeply nested (callback hell)
+// ============================================================
+
+hello1(later);
+
+function hello1(callback) {
+    console.log("Hello World");             // runs immediately
+    callback();                             // runs later — "call back" this function when ready
+}
+
+function later() {
+    console.log("later hello");             // runs when called back, after the first console.log
+}
+
+// the flow:
+// hello1() is called → "Hello World" logs → later() is called → "later hello" logs
+
+/* what callback hell looks like when you have many steps:
+step1(function() {
+    step2(function() {
+        step3(function() {
+            step4(function() {
+                console.log("done")         // deeply nested, hard to read
+            })
+        })
+    })
+})
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ============================================================
+// 2. PROMISE : an object that represents the eventual completion or failure of an async operation
+//              it still uses callback functions internally, but wraps them in .then() and .catch()
+//              solves callback hell by letting you CHAIN instead of nest
+//
+//              a Promise has 3 states:
+//                - pending   : not done yet (initial state)
+//                - fulfilled : succeeded, resolve() was called
+//                - rejected  : failed, reject() was called
+// ============================================================
+
+function hello2() {
+
+    console.log("loading...");              // runs immediately, before the Promise even starts
+
+    return new Promise(function(resolve, reject) {
+
+        const success = true;              // simulate success or failure
+
+        if (success) {                      // if success, resolve the promise
+            console.log("Hello World");     // runs immediately inside the promise, promise is still pending here
+            resolve("later hello");         // marks promise as fulfilled, passes "later hello" to .then()
+        } else {
+            reject("error");                // marks promise as rejected, passes "error" to .catch()
+        }
+
+    })
+}
+
+hello2()
+    .then(function(result) {                // runs when resolve() is called
+        console.log(result);                // result = "later hello" — whatever was passed into resolve()
+    })
+    .catch(function(error) {                // runs when reject() is called
+        console.log(error);                 // error = "error" — whatever was passed into reject()
+    });
+
+// the flow:
+// hello2() is called → "loading..." logs → "Hello World" logs → resolve() fires
+// → .then() runs → "later hello" logs
+
+
+
+
+// ============================================================
+// 2b. PROMISE with fetch() : same idea, but fetch() is a built-in browser function
+//                             fetch() already returns a Promise for you internally
+//                             so you dont need to write "new Promise()" yourself
+//                             the Promise is there, just hidden inside fetch()
+// ============================================================
+
+// why you dont see "new Promise()" here:
+//
+//    function hello2() {
+//        return new Promise(...)       ← you built the promise yourself
+//    }
+//
+//    fetch('/api/user')                ← fetch() already did this internally
+//                                        you just receive the Promise back directly
+
+fetch('/api/user')                      // immediately returns a Promise (pending state)
+                                        // starts the network request in the background
+    .then(function(res) {               // runs when the request finishes
+                                        // res = the envelope (HTTP response — headers, status code, body)
+        return res.json()               // res.json() ALSO returns a Promise internally
+                                        // it takes time to read and parse the body
+    })
+    .then(function(data) {              // runs when res.json() finishes
+                                        // data = the actual content inside the envelope
+        console.log(data)
+    })
+    .catch(function(error) {            // handles ANY failure from above (network error, bad json, etc)
+        console.log(error)
+    })
+
+// the flow:
+// fetch() fires → returns pending Promise → request finishes → first .then() runs (res = envelope)
+// → res.json() fires → returns another pending Promise → parsing finishes → second .then() runs (data = content)
+
+// notice there are TWO steps:
+//    fetch()      → gives you the envelope    (res)
+//    res.json()   → opens it, gives you data  (data)
+//    they are two separate Promises chained together
+
+// compare with your manual Promise:
+//    resolve("later hello")            ← you manually decided what the value was
+//    fetch()                           ← the browser decides the value (the HTTP response)
+//    the mechanism is identical, you just dont control what gets passed into resolve()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ============================================================
+// 3. ASYNC/AWAIT : syntactic sugar over Promises
+//                  does the EXACT same thing as above, just reads like normal top-to-bottom code
+//                  no visible callbacks — await hides them internally
+//                  you can only use await inside an async function
+//                  async function always returns a Promise automatically
+// ============================================================
+
+async function main() {
+    try {
+        console.log("loading...");          // runs immediately, same as in hello2()
+
+        const result = await hello2();      // await pauses here until hello2() resolves, the hello also need to be created like a promise function like above, but in this case we just reuse the hello2() function from before which already returns a Promise, so we can await it directly
+                                            // result = "later hello" — same value .then() received
+        console.log(result);                // "later hello" — runs after await is done
+
+        const result2 = "one more step";    //  there's no await here, so it runs immediately after the previous console.log await
+        console.log(result2);               // "one more step" — same as chaining another .then()
+
+    } catch(error) {                        // same as .catch() — handles any error from above
+        console.log(error);
+    }
+}
+
+main()
+
+// the flow:
+// main() is called → "loading..." logs → hits await → pauses
+// → hello2() resolves → result = "later hello" → continues → logs "later hello" → logs "one more step"
+
+
+// ============================================================
+// 3b. ASYNC/AWAIT with fetch() : same as above but clean
+//                                 no visible callbacks at all
+//                                 await handles both fetch() and res.json() Promises
+// ============================================================
+
+async function getUser() {
+    try {
+        const res = await fetch('/api/user')            // pauses here until the request finishes
+                                                        // res = the envelope (HTTP response)
+        const data = await res.json()                   // pauses here until json parsing finishes
+                                                        // data = the actual content inside the envelope
+        console.log(data)                               // runs after both awaits are done
+
+    } catch(error) {
+        console.log(error)                              // handles any failure from either await above
+    }
+}
+
+getUser()
+
+// the flow:
+// getUser() is called → hits first await → pauses → fetch finishes → res = envelope
+// → hits second await → pauses → json parsing finishes → data = content → logs data
+
+
+
+
+// there's also finally which we put at the end of the chain, which runs no matter what, whether success or failure, and it runs after .then() or .catch() finishes
+// and it applied to both promises and async/await, for promises you just chain .finally() at the end, and for async/await you just put it after the try/catch block, and it will run no matter what, whether the try block succeeded or the catch block caught an error
+
+
+</script>
 
 
 
@@ -642,6 +880,26 @@ console.log("Waiting for pizza...");
 | **Nesting problem**    | Callback hell when multiple steps                                      | Chains `.then().then().then()` which can get long  | No nesting, just `await` each step one by one                                |
 |                        |                                                                        |                                                    |                                                                              |
 | **Under the hood**     | Just a function being passed around                                    | Promise object                                     | Promise object (async/await is just cleaner Promise syntax)                  |
+
+
+
+
+// ============================================================
+// PROMISE vs ASYNC/AWAIT — real differences beyond clean code
+// ============================================================
+
+//                      PROMISE                     ASYNC/AWAIT
+// debugging            messy stack trace            exact line shown
+// conditionals         awkward, nested              normal if/else
+// parallel requests    ✅ Promise.all()             ❌ runs one by one
+// performance          faster (parallel)            slower if not careful
+
+// CONCLUSION:
+// in real projects you mix both
+// use async/await for most things because debugging and conditionals are easier
+// use Promise.all() when you need multiple requests to run at the same time
+// async/await is built on top of Promises, so they are never fighting each other
+
 
 -->
 

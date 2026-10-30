@@ -12,14 +12,52 @@
 <body>
 
     <h1>JavaScript Type Conversion</h1>
-
-        <p id="demo"></p>
+    <p id = "1"> this is string conversion </p>
+    <p id = "2"> this is number conversion </p>
+    <p id = "3"> this is boolean conversion </p>
+    <p id= "4"> this is myVar function</p>
+    
+     <button onclick="changetostring()" >click me for string conversion</button>
+     <button onclick="changetonumber()" >click me for number conversion</button>      
+     <button onclick="changetoboolean()" >click me for boolean conversion</button>
+     
+     
+       
 
 
  
     
 <script>
 
+let a = 123;
+let b = "123";
+let c = 1;
+
+document.getElementById("1").innerHTML = ` original value : ${a} | data type : ${typeof a} `;
+document.getElementById("2").innerHTML = ` original value : ${b} | data type : ${typeof b} `;
+document.getElementById("3").innerHTML = ` original value : ${c} | data type : ${typeof c} `;
+
+function changetostring(){  
+
+    a = String(a);
+    document.getElementById("1").innerHTML = ` original value : ${a} | data type : ${typeof a} `;
+    
+}
+
+
+function changetonumber(){
+
+    b = Number(b);
+    document.getElementById("2").innerHTML = ` original value : ${b} | data type : ${typeof b} `;
+
+}
+
+function changetoboolean(){
+
+    c = Boolean(c);
+    document.getElementById("3").innerHTML = ` original value : ${c} | data type : ${typeof c} `;
+
+}
 
             
         // =========================
@@ -27,7 +65,8 @@
         // =========================
 
         // 1. String Conversion ------
-        String(123);                // "123"
+        
+        String(a);                // "123"
         String(true);               // "true"
         String(false);              // "false"
         String(null);               // "null"
@@ -122,7 +161,7 @@
 
         var myVar = {name:"Fjohn"}
 
-        document.getElementById("demo").innerHTML = myVar;
+        document.getElementById("4").innerHTML = myVar;
 
         // if myVar = {name:"Fjohn"}  // toString converts to "[object Object]"
         // if myVar = [1,2,3,4]       // toString converts to "1,2,3,4"

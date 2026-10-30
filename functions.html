@@ -33,6 +33,7 @@
         <li><p id="demo2"></p></li>
         <li><p id="demo3"></p></li>
         <li><p id="demo4"></p></li>
+        <li><p id="demo5"></p></li>
     </ul>
     <script>
       
@@ -83,10 +84,10 @@
         
         */
 
-           console.log(multiply);                  // calling a function without parentheses will return the function's execution code, not executing it
+        //   console.log(multiply);                  // calling a function without parentheses will return the function's execution code, not executing it
         // console.log(multiply2(4, 5));              calling a function with wrong name will cause an error
-           console.log(multiply());                // calling a function without or wrong arguments will return NaN
-           console.log(multiply(4));               // calling a function with missing arguments will return NaN
+        //   console.log(multiply());                // calling a function without or wrong arguments will return NaN
+        //   console.log(multiply(4));               // calling a function with missing arguments will return NaN
 
            // multiply refers to the function object, while multiply() refers to the function result.
 
@@ -110,6 +111,14 @@
         document.getElementById("demo3").innerHTML = add(10, 20);
         console.log(add(10, 20));
 
+
+
+        const multiplying = function (a,b){
+
+            return a*b
+        } 
+
+        document.getElementById("demo5").innerHTML = multiplying(45,3)
 
 
 

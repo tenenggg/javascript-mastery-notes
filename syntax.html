@@ -4,6 +4,8 @@
   
 
     <p id="1"> </p>
+    <p id ="2"></p>
+    <p id = "3"></p>
 
 
 
@@ -28,6 +30,13 @@
         "<br>Last Name is: " + _lastName;
 
 
+        let a = 1;
+        let FirstName = "Imam"
+
+        document.getElementById("2").innerHTML = "the number is " + a;
+        document.getElementById("3").innerHTML = "the name is " + FirstName; 
+        
+        
     </script>
 
 
@@ -46,8 +55,8 @@
      so nothing happens since we are just adding more content to the existing innerHTML
      but if its a number it will add the two numbers together
      
-     you also need to use += when you want to add more content to innerHTML 
-     if not it will just overwrite the previous content
+     you also need to use += when you want to add more content to the same id, if not the it is not required
+     if not it will just overwrite the previous content of the id
 
 
      Rules for identifiers:

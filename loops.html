@@ -160,14 +160,14 @@
 
         2. FOR...IN LOOP
             for (let [key] in [object]) {                         for looping through properties of an object
-                // code to be executed                              used for objects
+                // code to be executed                              used for objects, if u use it on other types it will give unpredictable output
             }
 
 
             
         3. FOR...OF LOOP
             for (let [value] of [array]) {                for looping through values directly
-                // code to be executed                           used for arrays, strings, maps, sets, etc.
+                // code to be executed                           used for arrays, strings, maps, sets, etc., if object u use on object, it will crash
             }
 
 
