@@ -44,6 +44,20 @@
         */
 
 
+        let element = document.getElementsByTagName("p") ;          // by tag p
+        element[0].innerHTML = "yezzzzzzza";                        // the first p tag
+
+        
+        element = document.querySelector("#p1") ;                   // by the first id = p1 
+        element.innerHTML = "bomboclaaatttt"; 
+
+        element = document.querySelectorAll("p");                   // the first of p tag
+        element[0].innerHTML = "US US US US"; 
+
+
+        // there also . which target the "class = "
+
+            
 
 
 
@@ -52,8 +66,7 @@
         /*
            The HTML document above contains an <img> element with id="myImage"
             We use the HTML DOM to get the element with id="myImage"
-            A JavaScript changes the src attribute of that element from "smiley.gif" to "landscape.jpg"
-            using ".src"
+            A JavaScript changes the src attribute of that element from "smiley.gif" to "landscape.jpg" using ".src"
         */
 
 

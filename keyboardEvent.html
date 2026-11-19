@@ -26,7 +26,7 @@
                 Developers are advised to use keydown or keyup instead.</p>
 
     </div>
-s
+
 
 
     <div>
@@ -36,6 +36,7 @@ s
         <!-- type="text" is specifying that the input field is for text input, if there's no type attribute, the default is text -->
         <!-- placeholder is providing a gray hint text that describes the expected value of the input field, and dissapear when you start typing -->
         <p id="1"></p>   
+        <p id= "demo"></p>
 
     </div>
 
@@ -52,7 +53,7 @@ s
 
         k.addEventListener("keydown", function(event){  // when key is pressed down event is triggered
 
-            document.getElementById("1").innerHTML = 
+            document.getElementById("1").innerHTML =    
             "you pressed " + event.key ;   // event.key returns the value of the key pressed
 
 

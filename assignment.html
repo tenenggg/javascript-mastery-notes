@@ -115,7 +115,7 @@
                 let text = "12345";                          // is a string of numeric characters
                 let min = Math.min(...text);                 
                 let max = Math.max(...text);
-                let wrongmin = Math.min(text);
+                let wrongmin = Math.min(text);      
                 let wrongmax = Math.max(text);
 
                 // spread operator ... is used to spread the string into individual characters which is "1", "2", "3", "4", "5" and also result in Math.min(1, 2, 3, 4, 5) 
@@ -124,6 +124,9 @@
                 // because if we dont use ... operator then the result will be the string "12345" itself 
                 // and also spread operator cant be used for non-iterable objects like numbers or booleans, but can be used for arrays, strings, sets, maps, etc.
     
+
+                // the difference when assigning a new variable with or without a spread operator is , spread operator is for cloning
+                // if u dont use the spread operator, then it will create the same memory address as the original variable
 
 
                 document.getElementById("8").innerHTML = "Minimum is: " + min +  "<br> Maximum is: " + max + 

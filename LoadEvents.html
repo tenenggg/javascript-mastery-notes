@@ -26,7 +26,7 @@
         </ul>
     </div>
 
-    <div>
+    <div>   
         
         
         <p id = "1"></p>
@@ -54,7 +54,7 @@
 
     <script>
 
-        document.addEventListener("DOMContentLoaded", function(){   // when html is loaded this event is triggered
+        document.addEventListener("DOMContentLoaded", function(){                // the addevent is applied to the whole page, so after the whole page's DOM loaded, do the below
             document.getElementById("1").innerHTML = "HTML is loaded and parsed";   
 
         });
@@ -83,6 +83,10 @@
         // this is for load event for entire page, and the difference between this and DOMContentLoaded event is that 
         // this event waits for the entire page to load including images, css files, etc.(window object is used here)
 
+
+        // window represents the browser window (the global environment), 
+        // while document represents the actual web page loaded inside that window (the DOM).
+
     </script>
 
 
@@ -107,8 +111,7 @@
             document.getElementById("3").innerHTML = "Image loaded!";
         });
     
-    // this is for load event for image tag
-    // 
+    // after the image load, it will print text at id=3
     
     
     </script>

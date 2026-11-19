@@ -51,6 +51,37 @@
            If numbers are sorted as strings, "25" is bigger than "100", because "2" is bigger than "1".
            Because of this, the sort() method will produce incorrect result when sorting numbers.
            You can fix this by providing a compare function:
+
+           HOW sort() WORKS WITH A COMPARE FUNCTION
+
+        - sort() compares TWO elements at a time, never the whole array at once.
+        - It hands those two values to your function as (a, b).
+            a = the one sort() puts first in that comparison
+            b = the other one
+            
+        - Your function does NOT swap anything. It only RETURNS a number,
+            and sort() reads the SIGN of that number:
+
+            negative (< 0)  -> a goes before b
+            positive (> 0)  -> b goes before a
+            zero     (0)    -> keep their order as is
+
+        - sort() repeats this with different pairs until the whole array is in order.
+        - You never call the function yourself. sort() calls it for you,
+            passing the array elements as arguments.
+
+        - if you wanna reverse it which want to descending order, just change the comparison, 
+        - a is still the first value and b is still the second value
+
+        - but the changes is the comparison which
+        - a - b is smaller goes first
+        - b - a is bigger goes first
+
+
+
+
+        WITHOUT a compare function, sort() converts values to strings,
+        so numbers sort alphabetically: [1, 10, 100, 25, 40, 5] (wrong for numbers)
         */
 
 
@@ -59,12 +90,6 @@
         console.log(points);                                   // Sorts numbers in ascending order
         console.log(points.sort((a,b)=>b-a));                  // Sorts numbers in descending order using arrow function
 
-
-        // the sort() runs first and compare 2 values (a and b) and then sends the values to the function
-        // and then the function subtracts a from b
-        // if the result is negative, a is sorted before b
-        // if the result is positive, b is sorted before a
-        // if the result is 0, no changes are made with the sort order of the two values
 
 
 

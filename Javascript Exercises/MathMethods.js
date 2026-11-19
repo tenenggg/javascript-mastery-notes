@@ -20,7 +20,10 @@ console.log(Math.random());                // only for 0-1 but if you want above
 
 
 console.log(Math.max(4,15,20,1));
-console.log(Math.min(4,15,20,1));           // max and min can't be used on array
+console.log(Math.min(4,15,20,1));           // max and min can't be used on array directly
+console.log (Math.min (... x));           
+console.log (Math.max (... x));             // but it can be used on array with a  spread operator
+
 
 
 

@@ -29,7 +29,7 @@
     <p><br></p>
 
     <p id="1"><br> The paragraph is added by both hardcoding, and getElementById</p>
-    <p id="2"></p>
+    <p id="2"></p>  
 
     <p><br><br><br></p>
     
@@ -95,13 +95,12 @@
 
 
 
-    /* Selecting DOM Elements Methods
-        Method	                                Description
-        document.getElementById(id)	            Find an element by element id
-        document.getElementsByTagName(name)	    Find elements by tag name
-        document.getElementsByClassName(name)	Find elements by class name
-        document.querySelector(selector)	    Find the first element that matches a CSS selector
-        document.querySelectorAll(selector)	    Find all elements that match a CSS selector
+    /* Method	                         Finds by	            Returns	                    Dot/# needed?
+        getElementById("x")	                id	                1 element (or null)	            no
+        getElementsByClassName("x")	        class	            list (HTMLCollection)	        no
+        getElementsByTagName("p")	        tag name	        list (HTMLCollection)	        no
+        querySelector("...")	        any CSS selector	    1 element (first match)	        yes
+        querySelectorAll("...")	        any CSS selector	    list (NodeList)	                yes
     */
 
 
@@ -115,8 +114,8 @@
 
     document.getElementById("2").innerHTML = element.innerHTML;
 
-    // first example is assigning getElementById to a variable which can be used later, and the value is from HTML
-    // second example is directly using getElementById without assigning to a variable, and the value is set in Javascript
+    // first line is assigning value from id=1 to a variable using getElementById
+    // second line is retrieving current value from id=2 using getElementById , and change it using variable.innerHTML 
 
 
     
@@ -127,18 +126,25 @@
 
     // getElementsByTagName
 
-    const tagElements = document.getElementsByTagName("p");
+    const tagElements = document.getElementsByTagName("p");             // tagElements here is an array since there's quite a few "p"
 
-    document.getElementById("3").innerHTML =  tagElements[4].innerHTML;
+    document.getElementById("3").innerHTML =  tagElements[4].innerHTML;   // p[4] is the one we wanna take, if we dont mention the array(actual names is HTMLCollection), innerhtml can't read HTMLCollection, thus leading to undefined or empty
 
     
-    // first example is assigning getElementsByTagName to a variable which can be used later, and the value is from HTML
-    // second example is directly using getElementById without assigning to a variable, and the value is set in Javascript
+    // first line is assigning value from tag named p to a variable using getElementByTagName
+    // second line is retrieving current value from id=3 using getElementById , and change it using variable.innerHTML 
 
     // but the difference is getElementsByTagName returns a collection of elements, so we need to specify the index of the element we want to access
     // and we have used index 4 to access the fifth <p> element in the HTML
 
     
+
+
+
+
+
+
+
 
 
 
@@ -168,11 +174,19 @@
 
     
 
+
+
+
+
+
+
+    
     
 
 
-    const constquery1 = document.querySelector(".example2");
-    const constquery2 = document.querySelectorAll(".example3");   // can also use ("p.example3") to be more specific
+    const constquery1 = document.querySelector(".example2");      // . here means class = example2, which there's also # which is id and nothing which is the tag <example>
+    const constquery2 = document.querySelectorAll("p.example3");   // can also use ("p.example3") to be more specific so that other than p.example wont included
+      
 
     constquery1.innerHTML = " Changed using querySelector ";
    
@@ -182,7 +196,7 @@
 
 
     // in this case, the querySelector method returns the first element that matches the CSS selector
-    // while the querySelectorAll method returns a collection of all elements that match the CSS selector with index access
+    // while the querySelectorAll method returns a collection of all elements that match the CSS selector with index access, so thats why we have array, since it returns all of it 
     // if u do the same with querySelector it will only change the first element and not the second one and also will give error if u try to access index 1 on it
     
     // if you want to use querySelector ALL without using index, and want all elements, u can use a loop like this:

@@ -1,4 +1,4 @@
-// push, pop, isarray, to instance map, filter, reduce methods
+// push, pop, reduce , filter, map, isarray and to instance, for sort method looks at sortArray.html 
 
 
 
@@ -79,7 +79,7 @@ console.log(array2);
 console.log("\n");                                                            // same as map, the difference is filter doesnt change the value, only keep or drop based on condition
 let array3 = array1.filter((valuearray3) => {                                 // while map can change or transform the array value
 
-    return valuearray3 == "melon" ||  valuearray3 == "orange" ; 
+    return valuearray3 == "melon" ||  valuearray3 == "orange" ;               // will return what is passed by this condition only 
 })
 console.log(array3);
 
@@ -88,10 +88,48 @@ console.log(array3);
 
 //reduce ()
 console.log("\n");
-let array4 = array1.reduce((totalarray, currentarrayvalue) => {                // same again, iterate each array, but it will turn all of it into 1 single value of string or array
+let array4 = array1.reduce((totalarray, currentarrayvalue) => {                // same again, iterate each array, but it will turn all of it into 1 single value of string or array that sums up
 
     return totalarray + currentarrayvalue;                                     // usually used on numbers to calculate sum or total
 },0);                                                                          // also remmber to put 0 as initial value for number, for string its okey
 
-console.log(array4);
-console.log(typeof array4);
+console.log(array4);                                                           // but for this case, we sum up the strings, for number look below 
+console.log(typeof array4);                             
+
+
+
+
+
+console.log("\n");  
+let array5 = [2,4,5,21,12,10];
+
+console.log("\n");
+let array6 = array5.reduce((totalarray, currentarrayvalue) => {               
+
+    return (totalarray + currentarrayvalue);      // this are to find the max value of array using reduce, to make it sum up, just change the condition to (totalarray + currentarrayvalue)
+},0);                                                                          
+
+console.log(array6);
+console.log(typeof array6);
+
+
+// there's also foreach method which also in for loop categories (forloop.js) and also a method for array but often use with arrow function
+// you can also assign this method to a function like:
+
+// array1.foreach(function1)
+
+// function1{return};
+
+// so this mean it will do whats in function1 to the array1 while looping through array1
+
+
+
+
+// small conclusion
+
+// what it passes :
+//
+// .map (x)               x = array value,  will pass the same length but different outcome since you wanna transformed it
+// .filter (x)            x = array value,  will pass different length usually, because it will drop the values that not met the conditions  
+// .reduce (x,y)          x = accumulator, like total sum
+//                        y = array value

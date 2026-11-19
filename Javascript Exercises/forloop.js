@@ -7,7 +7,7 @@
 // it also can't use break or return or continue
 // if u use it  and also use this loop on not array it will crash
 
-
+    
 
 
 
@@ -40,6 +40,9 @@ console.log("\n\n");
     });
 
 console.log("\n\n");
+
+game1.forEach(console.log);                                   // will show the output of each element + its index + the whole array, one line per element for as many as the length of array
+console.log ("\n\n");                                         // this is because foreach loop around every valuues of an array and its receive 3 parameter (value of the array, index, the whole array)
 
 
 

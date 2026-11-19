@@ -113,9 +113,11 @@
 
     <script>
 
-        document.addEventListener("mousemove", (event) => { 
-            document.getElementById("1").innerHTML = 
-            "X: " + event.clientX + " Y: " + event.clientY});
+        let position = document.getElementById("1");
+
+        document.addEventListener("mousemove", (event) => {              // addEventListener listen to whole page now, not just in the box, since the event is applied to document
+            position.innerHTML = 
+            "X: " + event.clientX + " Y: " + event.clientY});   
 
         
         // here we use mousemove event to track the mouse position within the window

@@ -39,7 +39,11 @@
 
     <div>
 
-        <button onclick="document.getElementById('1').innerHTML=Date()">The time is?</button>
+
+
+        
+
+        <button type = button onclick="document.getElementById('1').innerHTML=Date()">The time is? 1</button>
         <!-- using the onclick event  to display the current date and time by changing the innerHTML of the paragraph by the element with id "1" -->
 
         <p id="1"></p>
@@ -49,7 +53,7 @@
 
 
 
-        <button onclick="this.innerHTML=Date()">The time is?</button>
+        <button type = button  onclick="this.innerHTML=Date()">The time is? 2</button>
         <!-- using the onclick event to change the button text itself to the current date and time -->
         <!-- by using "this" keyword -->
 
@@ -62,7 +66,7 @@
 
 
 
-        <button onclick="displayDate()">The time is?</button>
+        <button  type = button  onclick="displayDate()">The time is? 3</button>
         <!-- using the onclick event to call the displayDate function when the button is clicked -->
 
         <p id="2"></p>
@@ -84,7 +88,7 @@
             function displayDate(){
 
                 document.getElementById("2").innerHTML = Date();
-            }
+            }   
 
         
             /*
@@ -131,15 +135,23 @@
         </script>
 
     
-    <button id="mybtn">Time is : </button>
+    <button type = button  id="mybtn">Time is : </button>
 
     <p id="3"></p>
 
+ 
+
     <script>
 
-        const mybutton = document.getElementById("mybtn");
 
-        mybutton.addEventListener("click", () =>document.getElementById("3").innerHTML = Date());
+        
+
+
+        const mybutton = document.getElementById("mybtn");                         // asigning button to a variable
+
+        mybutton.addEventListener("click", () =>document.getElementById("3").innerHTML = Date());           // by clicking that button, it will output current date at id = 3
+     // mybutton.addEventListener("mouseenter", () =>document.getElementById("3").innerHTML = Date());           // by hovering that button, it will output current date at id = 3
+
 
         /* 
         
@@ -174,10 +186,44 @@
 
 
 
+
+
+
             conclusion:
 
-            Event handler: HTML calls JavaScript to run event code directly in the HTML element . 
-            Event listener: JavaScript selects the HTML element and attaches a listener to it, so HTML stays clean.
+            1. Inline Event Handlers (HTML)
+            Where it lives: Directly inside the HTML tag. But can also call function from script tag
+
+            Example: <button onclick="doSomething()">Click</button>
+
+            The drawback: Mixes structure (HTML) with behavior (JavaScript), making code messy as projects grow.
+
+
+
+            2. DOM Property Handlers (JavaScript)
+            Where it lives: Inside your <script> tag, by directly setting a property on the element object.
+
+            Example:
+            const myBtn = document.getElementById("mybtn");
+            myBtn.onclick = function() {
+                // do something
+            };
+            The drawback: It only allows one function to be assigned to that event. If you write another myBtn.onclick = ... later in your code, it will completely overwrite and erase the first one.
+
+
+
+            3. addEventListener() (JavaScript) — The Modern Standard
+            Where it lives: Inside your <script> tag using the method you just learned.
+
+            Example:
+            const myBtn = document.getElementById("mybtn");
+            myBtn.addEventListener("click", function() {
+                // do something
+            });
+            Why it's the best: It doesn't overwrite anything. You can attach multiple different functions to the exact same click event on the same element, and they will all run smoothly.
+
+
+            so use number 3 if can
         */
 
 

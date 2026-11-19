@@ -1,0 +1,54 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+
+
+
+
+
+    <body>
+
+        
+
+    <!-- 1. FORM TAG ATTRIBUTES 
+    
+    - action="/path":                               URL to go.
+    - method="post"/"get":                          Tells the browser HOW to send data (via an HTTP POST request, which hides the form data inside the body of the network request rather than showing it in the URL address bar).
+    - name="myForm":                                Gives the form a name so JavaScript can target it via document.forms["myForm"].
+    - onsubmit="..." :                              inline event handler.
+
+    
+    - if we were to put input or button tag inside the form tag, it will trigger the forms submission sequence 
+    -->
+
+    <form name="myForm" action="/action_page.php" onsubmit="return validateForm()" method="post">
+    
+
+
+
+
+
+
+        <!-- 2. INPUT TAG ATTRIBUTES 
+        
+            - type="text"/"submit":                 Defines the behavior (text box vs button).
+            - name="fname":                         Labels the data sent to the server (e.g., fname=John). Essential for forms!
+            - value="Submit":                       Whats the text printed on the button face.
+            - required:                             HTML5 built-in validation. Stops submission if empty (zero JS needed).
+            - id="...":                             Unique identifier used for CSS or document.getElementById().
+        -->
+
+
+        Name: <input type="text" name="fname" id="fnameInput">
+        <input type="submit" value="Submit">
+        </form>
+
+
+
+
+    </body>
+</html>

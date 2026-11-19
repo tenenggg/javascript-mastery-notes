@@ -9,7 +9,7 @@ let len = text.length;                   // returns number of characters
 
 
 // ---- Extracting String Parts ----
-let part1 = text.slice(0, 5);             // extracts from index 0 to 5 (not included)
+let part1 = x.slice(0, 5);             // extracts from index 0 to 5 (not included)
 let part2 = text.substring(6, 11);        // similar to slice, but negative values will be treated as 0
 let part3 = text.substr(6, 5);            // similar to slice, but second parameter specifies length
 
@@ -103,3 +103,7 @@ let repeatText = text.repeat(2);           // repeats string n times, 2 times he
 // ---- Template Strings ----
 let name = "Imam";
 let greet = `Hello ${name}`;               // allows variables & expressions
+
+
+
+// text in this context means the variable name actually or the " " itself like console.log(" text ".trim())  console.log(text1.trim())

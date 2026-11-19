@@ -39,7 +39,7 @@
         
         // ---- Floating Point Precision ----
         let sum = 0.1 + 0.2;                    // result is NOT exactly 0.3
-        let sum2 = (0.2*10 + 0.1*10) / 10;  // fixes precision issue
+        let sum2 = (0.2*10 + 0.1*10) / 10;      // fixes precision issue
 
         console.log(sum);                       // 0.30000000000000004
         console.log(sum2);                      // 0.3 because of we need to turn to integer first then back to float for precise calculation, thats how javascript works
