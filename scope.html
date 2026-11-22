@@ -146,7 +146,7 @@
             }
             compareScope();
 
-
+            // var ignores curly braces { } from if statements, for loops, and while loops, it leaks right out of them and stays alive anywhere inside the entire function it was declared in.
 
 
 
@@ -191,11 +191,9 @@
 
             outerFunction();
             // it calls outerFunction, which in turn calls innerFunction, which has access to variables in all three scopes,
-            // so the result will be:
-            // global x
-            // outer y
-            // inner z
-            // since 
+            // The Scope Chain (inner → outer → global) only controls where JavaScript searches in memory to find a variable's value
+            // it does not change when or in what order your lines of code execute.
+            // so it still output based on arrangment of code
        
 
 
@@ -317,6 +315,9 @@
             // Avoid var      → use let & const
             // ============================================
 
+            // var you can reassign and redeclared,
+            // while const you can't reassign and redeclared
+            // and let you cant redeclared, but you can reassign
 
 
             

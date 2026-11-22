@@ -17,7 +17,7 @@
                 }                                        // jump to .then immediately while sending 'item' to .then
 
                     else {
-                            reject(` ${item} is out of stock`)    // skips all .then and goes to .catch while bringing the message
+                        reject(` ${item} is out of stock`)    // skips all .then and goes to .catch while bringing the message
                     }
                 },3000)
         })}
@@ -28,7 +28,7 @@
             return new Promise ((resolve) => {
                 console.log(`your ${item} is being shipped`)
 
-                setTimeout(()=>{  
+                setTimeout(() => {  
                     resolve(" Shipping complete ")                          // immediately go to the next .then while bringing the "shipping complete" to the next .then
                 }, 5000)
 

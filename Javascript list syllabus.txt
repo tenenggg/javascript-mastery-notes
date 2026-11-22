@@ -2,57 +2,84 @@ intro
 output
 syntax
 whereto
-variable
-variable2
-variable3
-let	
-typeconversion
+variables
+variables2
+variables3
+let
+const
+types
+DataTypes
+boolean
+typeOf
+TypeConversion
 toString
 arithmetic
 assignment
 operators
 comparisons
-keydiffoperator
+KeyDiffOperator
 conditionals
 loops
 break
 continue
-array
-constarray	
-referencearray
-arraymethods
+arrays
+ConstArray
+ReferenceArray
+arrayMethods
 sortArray
 searchArray
-iterationArray
-object
+IterationsArray
+objects
+objectnotes
 object&array_destructuring
 stringtemplates
-stringsMethods
-stringreference
+stringReference
 numbers
 numberReference
 functions
 3functioncomparison
-simpleDiffFunction
 HTML DOM
-HTML DOM API    
-SelectionDOMElements
+HTMLDomAPI
+SelectingDOMElements
+myScript1
+myScript2
+button notes
+tagHTMLNotes
 ChangingHTML
 ChangingCSS
 HTMLDOMAnimation
 domanimation
 ElementReference
 DocumentReference
-introevents
+introEvents
 eventexamples  
-managevents
-OtherEventsexamples
-Javascript HTML DOM Eventlistener
+manageEvents
+OtherEventExamples
+JavaScript HTML DOM EventListener
 mouseEvent
 keyboardEvent
 loadEvents
 timingEvents
 formValidation
-callbackpromisesasync
+callback,promises, async
+fetch and web APIs
+scope
+scopeHoisting
+strictmodescope
+Errors
 
+--- Practice exercises ---
+Javascript Exercises/array-exercise.js
+Javascript Exercises/arraymethods.js
+Javascript Exercises/arrowfunctions.js
+Javascript Exercises/async.js
+Javascript Exercises/callbackNotes.js
+Javascript Exercises/fetchingAPISexercise.js
+Javascript Exercises/forloop.js
+Javascript Exercises/get-time-method.js
+Javascript Exercises/MathMethods.js
+Javascript Exercises/promises.js
+Javascript Exercises/promises2.js
+Javascript Exercises/simpleDiffFunction.js
+Javascript Exercises/stringsMethods.js
     

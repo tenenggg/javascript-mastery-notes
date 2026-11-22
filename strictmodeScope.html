@@ -71,10 +71,10 @@
 
 
             // normal JS (not strict)
-            // x = 10;                      // ❌ Creates global variable silently
+            // x = 10;                      // ❌ Creates global variable silently, will not crash
 
             // strict mode
-            // y = 20;                      // ❌ ReferenceError
+            // y = 20;                      // ❌ ReferenceError and will crash the whole page
 
 
 
@@ -259,6 +259,9 @@
             // ✔ Prepares code for future JavaScript versions
 
 
+            // If you are using <script type="module"> in HTML or modern ES modules in Node.js, 
+            // Strict Mode is turned on automatically by default—you don't even have to type "use strict"; at the top!
+
 
 
 
@@ -277,7 +280,27 @@
 
 
 
+            // =========================================================================
+            // NORMAL ("SLOPPY") MODE VS. STRICT MODE ("use strict";)
+            // Note: Errors stop the current <script> block, not the HTML/CSS page.
+            // =========================================================================
+            //
+            // Mistake                          | Normal Mode                     | Strict Mode ("use strict";)
+            // ---------------------------------+---------------------------------+-----------------------------------------
+            // Undeclared variable (x = 10;)    | Silent -> creates global var    | Error -> ReferenceError (stops script)
+            // Write to read-only (NaN = 5;)    | Silent -> ignores & continues   | Error -> TypeError (stops script)
+            // Delete undeletable (delete x;)   | Silent -> returns false         | Error -> SyntaxError (immediate)
+            // Duplicate params (fn(a, a))      | Silent -> 2nd overwrites 1st    | Error -> SyntaxError (immediate)
+            // Calling fake function            | Error -> ReferenceError         | Error -> ReferenceError (stops script)
+            // Invalid syntax (let x = ;)       | Error -> SyntaxError            | Error -> SyntaxError (immediate)
 
+
+
+
+
+            // In modern JavaScript, strict mode isn't really a choice anymore—it’s the standard. 
+            // Between ES modules, classes, and modern build tools, it’s usually enabled under the hood before you even write a line of code. 
+            // Unless you are maintaining fragile, decades-old scripts that rely on sloppy quirks, embracing strict mode is a zero-downside habit that saves you from subtle, silent bugs.
 
     </script>
 </body>

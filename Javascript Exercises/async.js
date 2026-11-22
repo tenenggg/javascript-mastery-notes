@@ -1,7 +1,7 @@
 
-let order = 1;
 
-function newOrder(){
+// func 1
+function newOrder(order){
     
     let OrderSafe = true;
     
@@ -22,7 +22,9 @@ function newOrder(){
     })
 }
 
-function orderDone(){
+
+// func 2
+function orderDone(order){
 
     let OrderFinished = true;
     
@@ -46,27 +48,42 @@ function orderDone(){
 
 
 
+// async func
+async function processOrder (orderNum) {
+    try  {                                                   // a net for handling any exceptions from inside of it
 
-async function processOrder () {
-
-
-    try {
-
-        await newOrder(order);
-        await orderDone(order);
+        let response = await newOrder(orderNum);
+        let data = await orderDone(response);
         
-        console.log(` order number ${order} finished ! `);
+        console.log(` order number ${data} finished ! `);
     }
 
-    catch {
+    catch (error) {
 
-        console.log(` order number ${order} failed `)
+        console.log(` order number ${error} failed `)
     }
 }
 
-processOrder();
+
+//calling it, and passing order num
+processOrder(1);
 
 
 
-// cleaner way, you can also add timeout at the async function to make it longer
-    
+// cleaner way than promises, you can also add timeout at the async function to make it longer
+// for try, u can't put parentheses around it to change variable like catch(optional) because try isnt receiving value from anywhere
+// and always put try around await to make it gracefully catches error without crashing the whole page
+
+
+// try have 3 things that jumps to catch 
+// - fetch() network failures
+// - manual thgrow statements
+// - javascript runtime error (like calling undefined variableor else)
+
+
+
+// KEY DIFFERENCE BETWEEN 3 WAYS OF ASYNCHRONOUS
+// Neither callbacks nor Promises have a magical built-in timer on their own. 
+// All three patterns (Callbacks, Promises, and async/await) rely on an underlying slow operation 
+// like setTimeout, a network request (fetch), or reading a hard drive file—to create the actual waiting time.
+//If you don't put a slow operation inside them, all three run instantly
