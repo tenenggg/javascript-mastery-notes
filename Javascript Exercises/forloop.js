@@ -25,6 +25,10 @@ console.log("\n\n");
 
 
 
+
+
+
+
     for (let i of game1){                                           //  i here is the array value, not the index anymore like traditional for loop 
         
         console.log(`\n this game is called ${i} `);
@@ -34,6 +38,10 @@ console.log("\n\n");
 
 
     
+
+
+
+
 
     game1.forEach((name,i) => {                                                     // name is the variable created to be the array value, while i is the index
         console.log(`the number ${i} game is called ${name}`);                      // you can also insert the 3rd arguments, which is the array itself (all of the game1)
@@ -48,6 +56,10 @@ console.log ("\n\n");                                         // this is because
 
 
 
+
+
+
+
 const game2 = {
 
     name: "apex",
@@ -57,10 +69,17 @@ const game2 = {
     device :"pc"
 }
 
-    for (let i in game2){                                                      // again, i here is the objects of game2 not the index anymore
+    for (let i in game2){                                                      // again, i here is the key/name for of the objects not the index anymore, if u used it on array it will display index
  
         console.log(`this game's ${i} is ${game2[i]}`); 
     }
 
 
+   
     
+
+
+    
+// foreach, for...of, and for...in are best when you already have a collection (like an array or list) and want to step through its existing items or keys.
+
+// Traditional for, while, and do...while loops are much better for user input or when you do not know the items or count ahead of time.
