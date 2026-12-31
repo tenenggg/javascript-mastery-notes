@@ -28,7 +28,7 @@ function orderDone(order){
 
     let OrderFinished = true;
     
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve, reject) => {   
 
         setTimeout (() => {
 
@@ -49,7 +49,7 @@ function orderDone(order){
 
 
 // async func
-async function processOrder (orderNum) {
+async function processOrder (   ) {
     try  {                                                   // a net for handling any exceptions from inside of it
 
         let response = await newOrder(orderNum);
@@ -70,6 +70,9 @@ processOrder(1);
 
 
 
+
+
+
 // cleaner way than promises, you can also add timeout at the async function to make it longer
 // for try, u can't put parentheses around it to change variable like catch(optional) because try isnt receiving value from anywhere
 // and always put try around await to make it gracefully catches error without crashing the whole page
@@ -87,3 +90,32 @@ processOrder(1);
 // All three patterns (Callbacks, Promises, and async/await) rely on an underlying slow operation 
 // like setTimeout, a network request (fetch), or reading a hard drive file—to create the actual waiting time.
 //If you don't put a slow operation inside them, all three run instantly
+
+
+
+/*
+
+    or you can do it in arrow function isntead of declaration function:
+
+    const process_order = async (orderNum) => {
+
+        try {
+
+            let response = await newOrder(orderNum);
+            let data = await orderDone(response);
+            
+            console.log(` order number ${data} finished ! `);
+        }
+        catch (error){
+
+            console.log(` order number ${error} failed `)
+        } 
+    }
+
+    process_order(1);
+
+
+
+
+
+*/
